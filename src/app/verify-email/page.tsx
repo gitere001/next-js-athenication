@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import Loading from "../components/Loading";
+import ModernLoadingScreen from "../components/ModernLoadingScreen";
 
 export default function VerifyTokenPage() {
     const router = useRouter();
@@ -13,7 +13,7 @@ export default function VerifyTokenPage() {
     const [verified, setVerified] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
-    
+
 
     const verifyToken = async () => {
         try {
@@ -53,9 +53,7 @@ export default function VerifyTokenPage() {
 
     if (isLoading) {
         return (
-            <div className="flex items-center justify-center h-screen bg-gradient-to-br from-indigo-900 to-purple-800">
-                <Loading size="lg" />
-            </div>
+            <ModernLoadingScreen />
         );
     }
 

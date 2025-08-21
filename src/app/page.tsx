@@ -3,8 +3,15 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FaArrowRight } from "react-icons/fa";
+import ModernLoadingScreen from "./components/ModernLoadingScreen";
 
 export default function LandingPage() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const [currentImage, setCurrentImage] = useState(0);
   const images = ['/image1.webp', '/image2.webp', '/image3.webp'];
   const headlines = [
@@ -24,6 +31,10 @@ export default function LandingPage() {
     }, 5000);
     return () => clearInterval(interval);
   }, []);
+
+  if (!isMounted) {
+    return <ModernLoadingScreen />;
+  }
 
   return (
     <div className="min-h-screen bg-black text-white overflow-hidden">

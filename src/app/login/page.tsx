@@ -1,17 +1,27 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { motion } from "framer-motion";
 import { FaEye, FaEyeSlash, FaArrowRight, FaLock, FaEnvelope } from "react-icons/fa";
+import ModernLoadingScreen from "../components/ModernLoadingScreen";
 
 function LoginPage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [user, setUser] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return <ModernLoadingScreen />;
+  }
 
   const onLogin = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -71,6 +81,34 @@ function LoginPage() {
 
       {/* Right side - Login Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-8">
+        {/* Back Button */}
+        {/* Back Button */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="absolute top-6 left-6 z-10"
+        >
+          <Link href="/">
+            <motion.button
+              whileHover={{ x: -4 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-800/50 backdrop-blur-md border border-gray-700 hover:border-purple-500 text-gray-300 hover:text-white transition-all group"
+            >
+              <svg
+                className="w-4 h-4 group-hover:-translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Back Home
+            </motion.button>
+          </Link>
+        </motion.div>
+
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -167,9 +205,9 @@ function LoginPage() {
               </div>
 
               <div className="text-sm">
-                <a href="#" className="font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                <Link href="/password-reset-sent" className="font-medium text-purple-400 hover:text-purple-300 transition-colors">
                   Forgot your password?
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -178,11 +216,10 @@ function LoginPage() {
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={isLoading || !user.email || !user.password}
-              className={`w-full py-3 px-4 rounded-lg flex justify-center items-center gap-2 transition-all ${
-                isLoading || !user.email || !user.password
+              className={`w-full py-3 px-4 rounded-lg flex justify-center items-center gap-2 transition-all ${isLoading || !user.email || !user.password
                   ? "bg-gray-700 cursor-not-allowed text-gray-400"
                   : "bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:shadow-lg hover:shadow-purple-500/30"
-              }`}
+                }`}
             >
               {isLoading ? (
                 <>

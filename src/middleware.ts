@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as jose from "jose";
 
 // Define public and protected routes
-const PUBLIC_ROUTES = ["/login", "/signup"];
+const PUBLIC_ROUTES = ["/login", "/signup", "/verification-sent", "/verify-email"];
 const PROTECTED_ROUTES = ["/profile", "/home"];
 const PROTECTED_API_ROUTES = ["/api/users/profile"];
 

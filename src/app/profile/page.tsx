@@ -3,7 +3,7 @@ import axios from 'axios';
 import React from 'react';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
-import Loading from '../components/Loading';
+import ModernLoadingScreen from '../components/ModernLoadingScreen';
 import { motion } from 'framer-motion';
 
 interface User {
@@ -55,9 +55,7 @@ function ProfilePage() {
 
   if (isLoading.get) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-indigo-900 to-purple-800">
-        <Loading size="lg" />
-      </div>
+    <ModernLoadingScreen />
     );
   }
 

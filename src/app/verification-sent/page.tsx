@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FaEnvelope, FaArrowRight } from "react-icons/fa";
-import Loading from "../components/Loading";
+import ModernLoadingScreen from "../components/ModernLoadingScreen";
 import { useRouter } from "next/navigation";
 
 export default function VerificationSentPage() {
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
   const [isLoading, setIsLoading] = useState(true);
-  
+
 
   const router = useRouter();
 
@@ -23,9 +23,7 @@ export default function VerificationSentPage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-indigo-900 to-purple-800">
-        <Loading size="lg" />
-      </div>
+      <ModernLoadingScreen />
     );
   }
 

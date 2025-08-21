@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { sendEmail } from "@/helpers/mailer";
+
 import User from "@/models/userModel";
 import { connectToDB } from "@/dbConfig/dbConfig";
 
